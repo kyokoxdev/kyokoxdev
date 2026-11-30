@@ -4,7 +4,7 @@
  
 ```
 > student by day, shipping side projects by night
-> currently @SLTechSolutions
+> currently lead dev at @SLTechSolutions
 ```
  
 - 🎓 Studying Software Engineering @ **Thuyloi University**
