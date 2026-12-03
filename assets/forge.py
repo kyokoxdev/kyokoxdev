@@ -6,15 +6,18 @@
   └───────────────────────────────────────────────────────────┘
 
   Regenerate all art:      python3 assets/forge.py
+  (also re-stamps the README's image links so caches pick up the new art)
 
   No dependencies. Sprites are hand-placed ASCII grids, text is a hand-made
   5x7 bitmap font, and every SVG is assembled from merged pixel runs so the
   files stay small and razor sharp at any zoom. All art shares one width
   (W art-pixels), so every pixel in the README is the same size.
 """
+import hashlib
 import math
 import os
 import random
+import re
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -2205,6 +2208,27 @@ def credits():
 
 
 
+def stamp_readme():
+    """Tag every asset link in the README with a hash of the file (?v=1a2b3c4d), so
+    browsers and GitHub's 5-minute image cache fetch new art as soon as it lands."""
+    readme = os.path.join(HERE, os.pardir, 'README.md')
+    with open(readme, encoding='utf-8') as f:
+        text = f.read()
+
+    def tag(m):
+        path = os.path.join(HERE, m.group(1))
+        if not os.path.exists(path):
+            return m.group(0)
+        with open(path, 'rb') as f:
+            v = hashlib.sha1(f.read()).hexdigest()[:8]
+        return f'src="assets/{m.group(1)}?v={v}"'
+    new = re.sub(r'src="assets/([^"?]+\.svg)(?:\?v=[0-9a-f]+)?"', tag, text)
+    if new != text:
+        with open(readme, 'w', encoding='utf-8') as f:
+            f.write(new)
+    print('  ✦ README.md image links stamped')
+
+
 if __name__ == '__main__':
     print('pixel forge ✦ smelting pixels…')
     hero()
@@ -2217,3 +2241,4 @@ if __name__ == '__main__':
            left=snake(), right=commits())
     mail()
     credits()
+    stamp_readme()
