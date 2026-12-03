@@ -6,15 +6,22 @@
 
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="YUKI — a pixel-art title screen. Snow falls on Hoan Kiem Lake in Hanoi at night: the red Huc bridge, the glowing Turtle Tower, a snowman, a snow bunny, and a kid in a pink beanie coding on a park bench. PRESS START." />
+<img src="assets/hero.svg" width="100%" alt="Hey there, I'm YUKI — a pixel-art title screen. Snow falls on Hoan Kiem Lake in Hanoi at night: the red Huc bridge, the glowing Turtle Tower, a snowman, a snow bunny, and a penguin in a black and cream scarf coding on a park bench. PRESS START." />
 
-<img src="assets/dialog.svg" width="100%" alt="YUKI says: student by day, shipping side projects by night. Currently lead dev @ SLTechSolutions. Studying Software Engineering @ TLU (Thuyloi University)." />
-
-<img src="assets/status.svg" width="100%" alt="STATUS — Name: Yuki / kyokoxdev. Class: Software Engineer. Guild: SLTechSolutions. Rank: Lead Dev. School: Thuyloi University. Home: Hanoi, Vietnam. Clock: UTC+07:00. HP (caffeine) draining, MP (sleep) low, EXP climbing toward the next level." />
+<img src="assets/status.svg" width="100%" alt="STATUS — Yuki (@kyokoxdev), a penguin in a black and cream scarf, says: student by day, shipping side projects by night. Class: Software Engineer. Guild: SLTechSolutions. Rank: Lead Dev. School: Thuyloi University. Home: Hanoi, Vietnam. Clock: UTC+07:00. HP (caffeine) draining, MP (sleep) low, EXP climbing toward the next level." />
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
 <img src="assets/inventory.svg" width="100%" alt="INVENTORY — 8 of 8 items: TypeScript, JavaScript, Next.js, React, Node.js, Prisma, SQLite, Git." />
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+<img src="assets/featured.svg" width="100%" alt="FEATURED PROJECTS" />
+
+<a href="https://github.com/kyokoxdev/mw2nx"><img src="assets/projects/mw2nx.svg" width="48%" alt="mw2nx: Modern Warfare 2 for the Nintendo Switch, statically recompiled from the Xbox 360 to run natively. C and C++." /></a>
+<a href="https://github.com/kyokoxdev/iw4L-nx"><img src="assets/projects/iw4l-nx.svg" width="48%" alt="iw4L-nx: an open-source Modern Warfare 2 runtime in Rust and Bevy, being ported to Nintendo Switch homebrew." /></a>
+<a href="https://github.com/kyokoxdev/CS2Vault"><img src="assets/projects/cs2vault.svg" width="48%" alt="CS2Vault: a Counter-Strike 2 skin market dashboard with live prices, portfolio tracking and AI market analysis. Next.js, TypeScript, Prisma." /></a>
+<a href="https://github.com/kyokoxdev/llm-static-repair"><img src="assets/projects/llm-static-repair.svg" width="48%" alt="llm-static-repair: static analysis plus an LLM that finds bugs, writes patches, tests them and opens a pull request. Python." /></a>
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -24,7 +31,7 @@
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-<img src="assets/bonus.svg" width="100%" alt="BONUS STAGE" />
+<img src="assets/contributions.svg" width="100%" alt="CONTRIBUTIONS" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kyokoxdev/kyokoxdev/output/snake-dark.svg" />
