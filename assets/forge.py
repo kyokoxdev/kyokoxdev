@@ -815,7 +815,7 @@ def save(name, content):
     path = os.path.join(HERE, name)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(content)
-    print(f'  ✦ {name:<18} {len(content.encode()) / 1024:6.1f} KB')
+    print(f'  ✦ {name:<30} {len(content.encode()) / 1024:6.1f} KB')
 
 
 def band_fill(px_parts, x, y, w, h, colors):
@@ -996,113 +996,71 @@ def text_mask(x, y, s, scale):
     return pts
 
 
-# ── the main character, in three sizes ──
-CHAR_PAL = {
-    'K': INK, 'w': SNOW, 'i': ICE1, 'P': PINK, 'p': ROSE, 'l': PINK2,
-    'H': HAIR, 'h': HAIR2, 'S': SKIN, 's': SKIN2, 'E': INK, 'e': SNOW,
-    'B': '#ff8fb5', 'M': ROSE, 'C': CYAN, 'c': TEAL, 'J': PURP, 'j': PURP2,
-    'D': '#2b2459', 'd': '#1c173d', 'G': '#cfd0ea', 'g': '#8e8fbf', 'R': PINK,
-    'o': '#7a5cff', 'Y': GOLD,
+# ── the main character: a penguin in a black & cream checkered scarf ──
+PENGUIN_PAL = {
+    'K': INK, 'B': '#2c2945', 'b': '#4d4875', 'd': '#1d1b30',
+    'C': '#fff3d9', 'c': '#e6d1a8', 'W': SNOW, 'E': INK, 'P': '#ff8fb5',
+    'O': '#ffb347', 'o': '#e07a2e', 'F': '#ffa13d', 'f': '#d9752a',
+    'X': '#15121f', 'Y': '#f1dfb6',
+    'G': '#cfd0ea', 'g': '#8e8fbf', 'R': PINK,
 }
+CREAM = PENGUIN_PAL['C']
 
-PORTRAIT = [  # 32x32, dialogue box
-    "..............KKKK..............",
-    ".............KwwwiK.............",
-    ".............KwwwiK.............",
-    "...........KKKiwiiKKK...........",
-    "........KKKPPPKKKKPPPKKK........",
-    ".......KPPPlPPPPPPPPPPPPPK.......",
-    "......KPPllPPPPPPPPPPPPPPPK......",
-    ".....KPPlPPPPPPPPPPPPPPPPPPK.....",
-    ".....KPPPPPPPPPPPPPPPPPPPPpK.....",
-    "....KPPPPPPPPPPPPPPPPPPPPPPpK....",
-    "....KKKKKKKKKKKKKKKKKKKKKKKKK...",
-    "...KlPlPlPlPlPlPlPlPlPlPlPlpK...",
-    "...KpPpPpPpPpPpPpPpPpPpPpPpPK...",
-    "...KKKKKKKKKKKKKKKKKKKKKKKKKK...",
-    "...KHHHhHHHHHHHHHHHHHHHHHHHHK...",
-    "..KHHHhHHHHHHSHHHHHHSHHHHHhHHK..",
-    "..KHHhHHHHHHSSHHHHHSSSHHHHHhHK..",
-    "..KHHhHHHSSSSSSHHHSSSSSSHHHHHK..",
-    "..KHHHHSSSSSSSSSSSSSSSSSSSHHHK..",
-    "..KHHHSSKKKKSSSSSSSSKKKKSSSHHK..",
-    "..KHHHSKEEEEKSSSSSSKEEEEKSSHHK..",
-    "..KHHSSKEeeEKSSSSSSKEeeEKSSSHK..",
-    "..KHHSSKEeEoKSSSSSSKEeEoKSSSHK..",
-    "..KHHSSKEoooKSSSSSSKEoooKSSSHK..",
-    "..KHHSSSKKKKSSSSSSSSKKKKSSSSHK..",
-    "...KHSBBBSSSSSSKKSSSSSSSBBBSHK..",
-    "...KHSSBSSSSSSSSSSSSSSSSSBSSK...",
-    "....KHSSSSSSSSKMMKSSSSSSSSSK....",
-    ".....KsSSSSSSSSKKSSSSSSSSsK.....",
-    "....KKKsssSSSSSSSSSSSSsssKKK....",
-    "...KCCCCCCCCCCCCCCCCCCCCCCCcK...",
-    "..KCcCCCCCCCCCCCCCCCCCCCCCCccK..",
+PENGUIN = [  # 18x23, standing (status card, drawn at 2x)
+    "......KKKKKK......",
+    "....KKbbBBBBKK....",
+    "...KbbBBBBBBBBK...",
+    "..KbBBBBBBBBBBBK..",
+    "..KBBBCCCCCCBBBK..",
+    ".KBBBCCCCCCCCBBBK.",
+    ".KBBCCWWCCWWCCBBK.",
+    ".KBBCCWECCEWCCBBK.",
+    ".KBBCPCCOOCCPCBBK.",
+    ".KBBBCCCooCCCBBBK.",
+    "..KXYXYXYXYXYXYK..",
+    ".KYXYXYXYXYXYXYXK.",
+    ".KBdBXYXCCCCCBdBK.",
+    "KBBdBYXYCCCCCBdBBK",
+    "KBBdBXYXCCCCCBdBBK",
+    "KbBdBYXYCCCCCBdBbK",
+    ".KBdBYCYCCCCCBdBK.",
+    "..KdBCCCCCCCCBdK..",
+    "..KBBcCCCCCCcBBK..",
+    "...KBBccccccBBK...",
+    "....KKKKKKKKKK....",
+    "...KFFfK..KfFFK...",
+    "...KKKKK..KKKKK...",
 ]
-PORTRAIT_BLINK = [  # rows 19-24 with eyes shut
-    "..KHHHSSSSSSSSSSSSSSSSSSSSSHHK..",
-    "..KHHHSSSSSSSSSSSSSSSSSSSSSHHK..",
-    "..KHHSSSSSSSSSSSSSSSSSSSSSSSHK..",
-    "..KHHSSKKKKKKSSSSSSKKKKKKSSSHK..",
-    "..KHHSSSKKKKSSSSSSSSKKKKSSSSHK..",
-    "..KHHSSSSSSSSSSSSSSSSSSSSSSSHK..",
-]
-MOUTH_OPEN = [  # rows 27-28
-    "....KHSSSSSSSSKMMKSSSSSSSSSK....",
-    ".....KsSSSSSSSKpMKSSSSSSSsK.....",
-]
+PENGUIN_BLINK = {6: ".KBBCCCCCCCCCCBBK.", 7: ".KBBCKKCCCCKKCBBK."}
+PENGUIN_TALK = {9: ".KBBBCCCKKCCCBBBK.", 10: "..KXYXYXooYXYXYK.."}
 
-SITTING = [  # 14x20, front view, laptop on lap
-    "......KK......",
-    ".....KwiK.....",
-    "...KKPwiPKK...",
-    "..KPPPPPPPPK..",
-    "..KPlPPPPPpK..",
-    ".KpPpPpPpPpPK.",
-    ".KHHHHHHHHHHK.",
-    ".KHSSHSSHSSHK.",
-    ".KHSESSSSESHK.",
-    ".KHSESSSSESHK.",
-    "..KBSSSSSSBK..",
-    "..KCCCCCCCcK..",
-    ".KJcCCCCCCcJK.",
-    "KJJGGGGGGGGJJK",
-    "KJJGgGGGGgGJJK",
-    "KSSGGGRRGGGSSK",
-    ".KJGGGGGGGGJK.",
-    ".KDDDDDDDDDDK.",
-    "..KDdK..KdDK..",
-    "..KwwK..KwwK..",
+PENGUIN_SIT = [  # 16x20, sitting with a laptop (title screen)
+    ".....KKKKKK.....",
+    "...KKbbBBBBKK...",
+    "..KbbBBBBBBBBK..",
+    ".KbBBBBBBBBBBBK.",
+    ".KBBBCCCCCCBBBK.",
+    "KBBBCCCCCCCCBBBK",
+    "KBBCWWCCCCWWCBBK",
+    "KBBCWECCCCEWCBBK",
+    "KBBPCCCOOCCCPBBK",
+    "KBBBCCCooCCCBBBK",
+    ".KXYXYXYXYXYXYK.",
+    "KBYXYXYXYXYXYXBK",
+    "KBBGGGGGGGGGGBBK",
+    "KbBGgGGGGGGgGBbK",
+    "KBBGGGGRRGGGGBBK",
+    "KBBGGGGGGGGGGBBK",
+    ".KBBCCCCCCCCBBK.",
+    "..KKKKKKKKKKKK..",
+    "...KFFK..KFFK...",
+    "...KKKK..KKKK...",
 ]
 
-STANDING = [  # 16x26, idle sprite for the status screen
-    ".......KK.......",
-    "......KwiK......",
-    "....KKPwiPKK....",
-    "...KPPPPPPPPK...",
-    "..KPPlPPPPPPpK..",
-    "..KpPpPpPpPpPK..",
-    "..KHHHHHHHHHHK..",
-    ".KHHSSHHSSHSHHK.",
-    ".KHSSSSSSSSSSHK.",
-    ".KHSKSSSSSSKSHK.",
-    ".KHSKSSSSSSKSHK.",
-    ".KHBSSSSSSSSBHK.",
-    "..KHSSSKKSSSHK..",
-    "...KCCCCCCCCK...",
-    "..KJCCCCCCCcJK..",
-    ".KJJJJCcJJJJjJK.",
-    ".KJJJJCcJJJJjJK.",
-    "KSKJJJJJJJJJjKSK",
-    "KSKJJJJJJJJJjKSK",
-    ".K.KjjjjjjjjK.K.",
-    "...KDDDDDDDDK...",
-    "...KDDdKKdDDK...",
-    "...KDDdKKdDDK...",
-    "...KDDdK.KdDK...",
-    "..KwwwiK.KwwwK..",
-    "..KKKKKK.KKKKK..",
-]
+
+def overlay(rows, patch):
+    """Only the rows a patch changes, as a sprite with blank rows elsewhere."""
+    return [patch.get(i, '.' * len(r)) for i, r in enumerate(rows)]
 
 
 # ═══════════════════════════════════════════════════════════════ HERO ══
@@ -1183,7 +1141,7 @@ def hero():
     s, gap = 4, 8
     widths = [len(BOLD[c][0]) * s for c in 'YUKI']
     total = sum(widths) + gap * 3
-    x, y = (W - total) // 2 - 1, 20
+    x, y = (W - total) // 2 - 1, 25
     mask = []
     for ch, wd in zip('YUKI', widths):
         for j, row in enumerate(BOLD[ch]):
@@ -1195,7 +1153,7 @@ def hero():
     parts.append(logo.svg())
     # twinkles on the logo + icicle tips
     tw_px = Px()
-    for (x, y) in ((x0 + 2, 18) for x0 in ((W - total) // 2 + 1, (W - total) // 2 + 126)):
+    for (x, y) in ((x0 + 2, 23) for x0 in ((W - total) // 2 + 1, (W - total) // 2 + 126)):
         sparkle(tw_px, x, y, big=True)
     parts.append(tw_px.svg('class="spk"'))
     tip = Px()
@@ -1208,12 +1166,14 @@ def hero():
 
     # ── subtitle + PRESS START ──
     t = Px()
+    hey = "HEY THERE, I'M"
+    t.text((W - tw(hey)) // 2, 8, hey, PINK2, shadow=INK)
     sub = 'SOFTWARE ENGINEER · HANOI, VN'
-    t.text((W - tw(sub)) // 2, 70, sub, LAV, shadow=INK)
+    t.text((W - tw(sub)) // 2, 75, sub, LAV, shadow=INK)
     parts.append(t.svg())
     ps = Px()
     msg = '▶ PRESS START ◀'
-    ps.text((W - tw(msg)) // 2, 86, msg, GOLD, shadow=CRIMSON)
+    ps.text((W - tw(msg)) // 2, 90, msg, GOLD, shadow=CRIMSON)
     parts.append(ps.svg('class="ps"'))
     css.append('.ps{animation:ps 1.2s steps(1) infinite}@keyframes ps{0%,100%{opacity:1}55%{opacity:0}}')
 
@@ -1451,16 +1411,15 @@ def hero():
     seat.vline(bx + 24, 166, 4, '#3e1f33')
     seat.hline(bx - 2, 170, 30, '#7c84cc')
     parts.append(seat.svg())
-    # the main character, coding in the snow
+    # the penguin, coding in the snow
     ch = Px()
-    ch.sprite(52, 148, SITTING, CHAR_PAL)
+    ch.sprite(51, 148, PENGUIN_SIT, PENGUIN_PAL)
     parts.append(ch.svg())
     face = Px()
-    for yy in range(157, 159):
-        for xx in range(55, 63):
-            if ch.get(xx, yy) in (SKIN, '#ff8fb5'):
-                face.put(xx, yy, CYAN + '/0.18')
-    face.hline(55, 160, 8, CYAN + '/0.25')
+    for yy in range(154, 158):
+        for xx in range(53, 65):
+            if ch.get(xx, yy) == CREAM:
+                face.put(xx, yy, CYAN + '/0.1')
     parts.append(face.svg('class="scr"'))
     css.append('.scr{animation:ps 2.6s steps(1) infinite}')
     # thought bubble with code
@@ -1566,70 +1525,6 @@ def rich(px, x, y, segs, shadow=INK):
         x += 6 * len(txt)
 
 
-def dialog():
-    H = 82
-    parts, css = [], []
-    ui = Px()
-    frame(ui, 4, 8, 312, 70)
-    tab(ui, 14, 2, 'YUKI', PINK, icon=['KKKKKKK', 'KWWWWWK', 'KWKWKWK', 'KWWWWWK', 'KKWKKKK', '.KK....'])
-    # portrait box: a little window onto the night sky
-    rrect(ui, 14, 21, 42, 42, INK, 2)
-    rrect(ui, 15, 22, 40, 40, LAV2, 1)
-    ui.rect(16, 23, 38, 38, '#2a1f66')
-    ui.rect(16, 44, 38, 17, '#3a2777')
-    for (sx, sy) in ((20, 27), (47, 30), (25, 38), (50, 41), (40, 26)):
-        ui.put(sx, sy, ICE1)
-    parts.append(ui.svg())
-
-    face = Px()
-    face.sprite(21, 29, PORTRAIT, CHAR_PAL)
-    parts.append(face.svg())
-    blink = Px()
-    blink.sprite(21, 29 + 19, PORTRAIT_BLINK, CHAR_PAL)
-    parts.append(blink.svg('class="blink"'))
-    mouth = Px()
-    mouth.sprite(21, 29 + 27, MOUTH_OPEN, CHAR_PAL)
-    parts.append(mouth.svg('class="talk"'))
-
-    lines = [
-        [('* ', PINK), ('STUDENT BY DAY,', SNOW)],
-        [('  SHIPPING SIDE PROJECTS BY ', SNOW), ('NIGHT', ICE2), ('.', SNOW)],
-        [('* ', PINK), ('CURRENTLY ', SNOW), ('LEAD DEV', GOLD), (' @ ', LAV2), ('SLTECHSOLUTIONS', PINK)],
-        [('* ', PINK), ('STUDYING ', SNOW), ('SOFTWARE ENG.', MINT), (' @ ', LAV2), ('TLU', ICE2)],
-    ]
-    cycle, step, t = 14.0, .055, .4
-    talk = []
-    for i, segs in enumerate(lines):
-        n = sum(len(a) for a, _ in segs)
-        y = 21 + i * 12
-        clip = typewriter(f'c{i}', 64, y - 1, n * 6 + 2, 10, t, n, step, cycle)
-        line = Px()
-        rich(line, 64, y, segs)
-        parts.append(clip + line.svg(f'clip-path="url(#c{i})"'))
-        talk.append((t, t + n * step))
-        t += n * step + .45
-    # mouth flaps while text is typing
-    kf = ['0%{opacity:0}']
-    for a, b in talk:
-        k = a
-        on = True
-        while k < b:
-            kf.append(f'{k / cycle * 100:.2f}%{{opacity:{1 if on else 0}}}')
-            on = not on
-            k += .13
-        kf.append(f'{b / cycle * 100:.2f}%{{opacity:0}}')
-    css.append('.talk{opacity:0;animation:talk %ss steps(1) infinite}@keyframes talk{%s}' % (cycle, ''.join(kf)))
-    css.append('.blink{opacity:0;animation:blink 4.7s steps(1) infinite}'
-               '@keyframes blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}')
-    nxt = Px()
-    nxt.text(296, 66, '▼', GOLD, shadow=CRIMSON)
-    parts.append(nxt.svg('class="nxt"'))
-    css.append('.nxt{animation:nxt .8s steps(1) infinite}@keyframes nxt{0%,100%{transform:none}50%{transform:translateY(2px)}}')
-    save('dialog.svg', doc(W, H, ''.join(parts), ''.join(css),
-                           'Dialogue — YUKI: student by day, shipping side projects by night; '
-                           'currently lead dev at SLTechSolutions; studying Software Engineering at Thuyloi University'))
-
-
 # ═════════════════════════════════════════════════════════════ STATUS ══
 def bar(px, x, y, w, col, col2):
     rrect(px, x, y, w, 8, INK, 1)
@@ -1658,92 +1553,143 @@ def bar_fill(cls, x, y, w, col, col2, frames, cycle, static):
 
 
 def status():
-    H = 146
+    """The one info card: penguin, a line of dialogue, the facts, and three bars."""
+    H = 172
     parts, css = [], []
     ui = Px()
-    frame(ui, 4, 8, 312, 134)
+    frame(ui, 4, 8, 312, 160)
     tab(ui, 14, 2, 'STATUS', CYAN, icon=['.KK.KK.', 'KWWKWWK', 'KWWWWWK', '.KWWWK.', '..KWK..', '...K...'])
-    # character pedestal
-    rrect(ui, 14, 20, 80, 112, INK, 2)
-    rrect(ui, 15, 21, 78, 110, PURP2, 1)
-    ui.rect(16, 22, 76, 108, '#1e1850')
-    for yy in range(22, 92, 2):
-        ui.hline(16, yy, 76, '#211a58')
-    ui.rect(16, 92, 76, 38, '#2a2166')
-    ui.hline(16, 92, 76, LAV2)
-    for k in range(16, 92, 8):
-        ui.vline(k, 93, 37, '#251d5c')
-    nm = 'YUKI'
-    ui.text(54 - tw(nm) // 2, 100, nm, SNOW, shadow=INK)
-    lv = 'LV ??'
-    ui.text(54 - tw(lv) // 2, 112, lv, GOLD, shadow=CRIMSON)
-    # info rows
-    rows = [('NAME', [('YUKI', SNOW), (' / ', PURP), ('KYOKOXDEV', PINK2)]),
-            ('CLASS', [('SOFTWARE ENGINEER', SNOW)]),
+    # pedestal: a little window onto the snowy night
+    px0, py0, pw, ph, floor = 14, 20, 80, 138, 104
+    rrect(ui, px0, py0, pw, ph, INK, 2)
+    rrect(ui, px0 + 1, py0 + 1, pw - 2, ph - 2, PURP2, 1)
+    ui.rect(px0 + 2, py0 + 2, pw - 4, floor - py0 - 2, '#1e1850')
+    for yy in range(py0 + 2, floor, 2):
+        ui.hline(px0 + 2, yy, pw - 4, '#211a58')
+    ui.rect(px0 + 2, floor, pw - 4, py0 + ph - floor - 2, '#2a2166')
+    ui.hline(px0 + 2, floor, pw - 4, LAV2)
+    for k in range(px0 + 2, px0 + pw - 2, 8):
+        ui.vline(k, floor + 1, py0 + ph - floor - 3, '#251d5c')
+    for i, (txt, col, sh) in enumerate((('YUKI', SNOW, INK), ('@KYOKOXDEV', PINK2, INK), ('LV ??', GOLD, CRIMSON))):
+        ui.text(54 - tw(txt) // 2, floor + 8 + i * 12, txt, col, shadow=sh)
+    # speech bubble, tail pointing at the penguin
+    bx0, by0, bw, bh = 104, 17, 202, 29
+    rrect(ui, bx0 + 1, by0 + 1, bw, bh, VOID, 2)
+    rrect(ui, bx0, by0, bw, bh, INK, 2)
+    rrect(ui, bx0 + 1, by0 + 1, bw - 2, bh - 2, LAV, 1)
+    ui.rect(bx0 + 2, by0 + 2, bw - 4, bh - 4, PANEL2)
+    ui.sprite(bx0 - 4, by0 + 9, ['....KLP', '..KKLPP', 'KKLLPPP', '..KKLPP', '....KLP'], {'K': INK, 'L': LAV, 'P': PANEL2})
+    # facts
+    rows = [('CLASS', [('SOFTWARE ENGINEER', SNOW)]),
             ('GUILD', [('SLTECHSOLUTIONS', PINK)]),
             ('RANK', [('LEAD DEV', GOLD)]),
             ('SCHOOL', [('THUYLOI UNIVERSITY', SNOW)]),
             ('HOME', [('HANOI, VIETNAM', SNOW)]),
             ('CLOCK', [('UTC+07:00', ICE2)])]
     for i, (lab, segs) in enumerate(rows):
-        y = 21 + i * 11
+        y = 55 + i * 11
         ui.text(104, y, lab, LAV2)
         ui.text(104 + 6 * 7, y, '·', PURP)
         rich(ui, 104 + 6 * 8, y, segs)
-    ui.hline(104, 99, 202, PURP2)
+    ui.hline(104, 123, 202, PURP2)
     for k in range(104, 306, 4):
-        ui.put(k, 99, PURP)
-    bx, bw = 128, 116
+        ui.put(k, 123, PURP)
+    barx, barw = 128, 116
     labels = [('HP', PINK, 'CAFFEINE'), ('MP', ICE2, 'SLEEP'), ('EXP', GOLD, 'NEXT LV')]
     for i, (lab, col, note) in enumerate(labels):
-        y = 105 + i * 11
+        y = 129 + i * 11
         ui.text(104, y, lab, col, shadow=INK)
-        bar(ui, bx, y - 1, bw, col, col)
-        ui.text(bx + bw + 6, y, note, LAV2)
+        bar(ui, barx, y - 1, barw, col, col)
+        ui.text(barx + barw + 6, y, note, LAV2)
     parts.append(ui.svg())
+
     spot = Px()
     for r in (30, 22, 15):
-        spot.disc(54, 92, r, '#c9b8ff/0.06', test=lambda x, y: y < 92 and x > 15 and x < 92)
+        spot.disc(54, floor, r, '#c9b8ff/0.06', test=lambda x, y: y < floor and px0 + 1 < x < px0 + pw - 2)
     parts.append(spot.svg())
+    # gentle snowfall inside the pedestal window (seamless tile)
+    win_h = floor - py0 - 2
+    fl = Px()
+    rr = random.Random(77)
+    for _ in range(14):
+        x, y = rr.randrange(px0 + 3, px0 + pw - 3), rr.randrange(0, win_h)
+        for dy in (0, -win_h):
+            fl.put(x, py0 + 2 + y + dy, rr.choice([SNOW, ICE1, LAV2]))
+    parts.append(f'<clipPath id="pw"><rect x="{px0 + 2}" y="{py0 + 2}" width="{pw - 4}" height="{win_h}"/></clipPath>'
+                 f'<g clip-path="url(#pw)"><g class="pfall">{fl.svg()}</g></g>')
+    css.append(f'.pfall{{animation:pfall 9s linear infinite}}@keyframes pfall{{to{{transform:translateY({win_h}px)}}}}')
 
-    # idle character (2x zoom), bobbing
-    hero_ = Px()
-    hero_.sprite(38, 38, STANDING, CHAR_PAL, scale=2)
+    # the penguin (2x), bobbing, blinking, and talking while the bubble types
+    sx, sy = 54 - 18, floor - 46
     shadow = Px()
-    for xx in range(40, 69):
-        shadow.put(xx, 91, INK + '/0.5')
-        shadow.put(xx, 92, INK + '/0.35')
+    for xx in range(sx + 4, sx + 33):
+        shadow.put(xx, floor - 1, INK + '/0.5')
     parts.append(shadow.svg())
-    parts.append(f'<g class="bob">{hero_.svg()}</g>')
-    css.append('.bob{animation:bob 1s steps(1) infinite}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-2px)}}')
+    pen, blink, talk = Px(), Px(), Px()
+    pen.sprite(sx, sy, PENGUIN, PENGUIN_PAL, scale=2)
+    blink.sprite(sx, sy, overlay(PENGUIN, PENGUIN_BLINK), PENGUIN_PAL, scale=2)
+    talk.sprite(sx, sy, overlay(PENGUIN, PENGUIN_TALK), PENGUIN_PAL, scale=2)
+    parts.append(f'<g class="bob">{pen.svg()}{blink.svg('class="blink"')}{talk.svg('class="talk"')}</g>')
+    css.append('.bob{animation:bob 1s steps(1) infinite}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-2px)}}'
+               '.blink{opacity:0;animation:blink 4.7s steps(1) infinite}'
+               '@keyframes blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}')
     sp = Px()
     sparkle(sp, 24, 30, True)
     sparkle(sp, 84, 50)
     parts.append(sp.svg('class="spk"'))
     css.append('.spk{animation:spk 2.2s steps(1) infinite}@keyframes spk{0%,100%{opacity:1}50%{opacity:0}}')
 
+    # dialogue, typed out
+    lines = [[('* ', PINK), ('STUDENT BY DAY,', SNOW)],
+             [('SHIPPING SIDE PROJECTS BY ', SNOW), ('NIGHT', ICE2), ('.', SNOW)]]
+    cycle, step, t = 10.0, .055, .4
+    spans = []
+    for i, segs in enumerate(lines):
+        n = sum(len(a) for a, _ in segs)
+        y = by0 + 6 + i * 11
+        clip = typewriter(f'c{i}', bx0 + 6, y - 1, n * 6 + 2, 10, t, n, step, cycle)
+        line = Px()
+        rich(line, bx0 + 6, y, segs)
+        parts.append(clip + line.svg(f'clip-path="url(#c{i})"'))
+        spans.append((t, t + n * step))
+        t += n * step + .35
+    kf = ['0%{opacity:0}']
+    for a, b in spans:
+        k, on = a, True
+        while k < b:
+            kf.append(f'{k / cycle * 100:.2f}%{{opacity:{1 if on else 0}}}')
+            on = not on
+            k += .13
+        kf.append(f'{b / cycle * 100:.2f}%{{opacity:0}}')
+    css.append('.talk{opacity:0;animation:talk %ss steps(1) infinite}@keyframes talk{%s}' % (cycle, ''.join(kf)))
+    nxt = Px()
+    nxt.text(bx0 + bw - 13, by0 + 6, '▼', GOLD, shadow=CRIMSON)
+    parts.append(nxt.svg('class="nxt"'))
+    css.append('.nxt{animation:nxt .8s steps(1) infinite}@keyframes nxt{0%,100%{transform:none}50%{transform:translateY(2px)}}')
+
     # bars: caffeine drains then a refill gulp; sleep stays sadly low; exp grinds to a level-up
     cyc = 12
     hp = [(0, .95)] + [(t * .5, .95 - t * .028) for t in range(1, 22)] + [(11.2, 1.0), (11.6, .95)]
-    parts.append(bar_fill('hp', bx, 104, bw, PINK, PINK2, hp, cyc, .8))
+    parts.append(bar_fill('hp', barx, 128, barw, PINK, PINK2, hp, cyc, .8))
     mp = [(0, .17), (3, .14), (6, .17), (9, .14)]
-    parts.append(bar_fill('mp', bx, 115, bw, ICE3, ICE2, mp, cyc, .17))
+    parts.append(bar_fill('mp', barx, 139, barw, ICE3, ICE2, mp, cyc, .17))
     xp = [(0, 0)] + [(t * .4, t * .4 / 9.6) for t in range(1, 25)] + [(9.6, 1.0)]
-    parts.append(bar_fill('xp', bx, 126, bw, GOLD, '#fff2c4', xp, cyc, .7))
+    parts.append(bar_fill('xp', barx, 150, barw, GOLD, '#fff2c4', xp, cyc, .7))
     low = Px()
-    low.text(bx + bw + 6 + 6 * 6, 116, 'LOW!', RED, shadow=INK)
+    low.text(barx + barw + 6 + 6 * 6, 140, 'LOW!', RED, shadow=INK)
     parts.append(low.svg('class="low"'))
     lvl = Px()
-    rrect(lvl, bx + 30, 121, 56, 13, INK, 2)
-    rrect(lvl, bx + 31, 122, 54, 11, GOLD, 1)
-    lvl.text(bx + 35, 124, 'LV UP!', CRIMSON)
+    rrect(lvl, barx + 30, 145, 56, 13, INK, 2)
+    rrect(lvl, barx + 31, 146, 54, 11, GOLD, 1)
+    lvl.text(barx + 35, 148, 'LV UP!', CRIMSON)
     parts.append(lvl.svg('class="lvl"'))
     css.append('.low{animation:ps 1s steps(1) infinite}@keyframes ps{0%,100%{opacity:1}55%{opacity:0}}'
                '.lvl{opacity:0;animation:lvl 12s steps(1) infinite}'
                '@keyframes lvl{0%,79%{opacity:0}80%,83%{opacity:1}84%,86%{opacity:0}87%,96%{opacity:1}97%,100%{opacity:0}}')
     save('status.svg', doc(W, H, ''.join(parts), ''.join(css),
-                           'Status screen — Name: Yuki (kyokoxdev). Class: Software Engineer. Guild: SLTechSolutions. '
-                           'Rank: Lead Dev. School: Thuyloi University. Home: Hanoi, Vietnam. Clock: UTC+07:00'))
+                           'Yuki (@kyokoxdev), a penguin in a black and cream scarf: student by day, shipping side '
+                           'projects by night. Class: Software Engineer. Guild: SLTechSolutions. Rank: Lead Dev. '
+                           'School: Thuyloi University. Home: Hanoi, Vietnam. Clock: UTC+07:00'))
 
 
 # ══════════════════════════════════════════════════════════ INVENTORY ══
@@ -1963,24 +1909,200 @@ def divider():
 
 
 # ═════════════════════════════════════════════════════════ HIGHSCORES ══
-def banner(name, label, title, colors=(GOLD, '#fff2c4', AMBER)):
+def trophy():
+    t = Px()
+    t.sprite(0, 0, ['.KKKKKKK.', 'KYYYYYYwK', 'KYKYYYYYK', 'KYYYYYYYK', '.KYYYYYK.', '..KYYYK..', '...KYK...',
+                    '..KKYKK..', '.KYYYYYK.', '.KKKKKKK.'], {'K': INK, 'Y': GOLD, 'w': SNOW})
+    return t
+
+
+def snake():
+    """A little pixel snake, built from rounded squares like the commit snake itself."""
+    s_ = Px()
+    for i, (x, cy, sz) in enumerate(((0, 6, 3), (4, 5, 4), (9, 5, 5), (15, 4, 5))):
+        c = mix(ROSE, PINK, i / 3)
+        y = cy - sz // 2
+        rrect(s_, x, y, sz, sz, c, 1 if sz > 3 else 0)
+        s_.hline(x + 1, y + sz - 1, sz - 2, mix(c, INK, .3))
+        s_.put(x + 1, y + 1, mix(c, SNOW, .5))
+    rrect(s_, 21, 1, 7, 7, PINK, 1)
+    s_.hline(22, 7, 5, mix(PINK, INK, .3))
+    s_.hline(22, 2, 3, PINK2)
+    s_.rect(25, 3, 2, 2, SNOW)
+    s_.put(26, 4, INK)
+    s_.hline(28, 5, 2, RED)
+    s_.put(30, 4, RED)
+    s_.put(30, 6, RED)
+    return _outline(s_)
+
+
+def commits():
+    """A scrap of contribution graph, one cell already eaten."""
+    c = Px()
+    cells = [[ICE4, SNOW, ICE3], [ICE2, None, ICE3]]
+    for j, row in enumerate(cells):
+        for i, col in enumerate(row):
+            if col:
+                c.rect(i * 6, j * 6 + 1, 5, 5, INK)
+                c.rect(i * 6 + 1, j * 6 + 2, 3, 3, col)
+                c.put(i * 6 + 1, j * 6 + 2, mix(col, SNOW, .6))
+            else:
+                c.rect(i * 6 + 1, j * 6 + 2, 3, 3, '#2a2166')
+    return c
+
+
+def banner(name, label, title, colors=(GOLD, '#fff2c4', AMBER), ext=(CRIMSON, '#5a1838'), left=None, right=None):
     H = 30
     rng = random.Random(len(label))
     p = Px()
     sw = tw(label, 2)
     x = (W - sw) // 2
-    tips = fancy(p, text_mask(x, 10, label, 2), [SNOW, colors[1], colors[0], colors[0], colors[2]],
-                 [CRIMSON, '#5a1838'], rng, ledge=4, small=True)
-    trophy = ['.KKKKKKK.', 'KYYYYYYwK', 'KYKYYYYYK', 'KYYYYYYYK', '.KYYYYYK.', '..KYYYK..', '...KYK...', '..KKYKK..', '.KYYYYYK.', '.KKKKKKK.']
-    pal = {'K': INK, 'Y': GOLD, 'w': SNOW}
-    p.sprite(x - 22, 10, trophy, pal)
-    p.sprite(x + sw + 13, 10, trophy, pal)
+    fancy(p, text_mask(x, 10, label, 2), [SNOW, colors[1], colors[0], colors[0], colors[2]],
+          list(ext), rng, ledge=4, small=True)
+    left, right = left or trophy(), right or trophy()
+    lw = max(a for a, _ in left.p) + 1
+    p.merge(left, x - 13 - lw, 10)
+    p.merge(right, x + sw + 13, 10)
     sp = Px()
-    sparkle(sp, x - 28, 8, True)
+    sparkle(sp, x - 19 - lw, 8, True)
     sparkle(sp, x + sw + 30, 22, True)
     sparkle(sp, x + sw // 2, 4)
     css = ('.spk{animation:spk 1.8s steps(1) infinite}@keyframes spk{0%,100%{opacity:1}50%{opacity:0}}')
     save(name, doc(W, H, p.svg() + sp.svg('class="spk"'), css, title))
+
+
+# ══════════════════════════════════════════════════════════ PROJECTS ══
+def rocket():
+    r = Px()
+    r.sprite(0, 0, ["....K....", "...KWK...", "..KWWWK..", "..KWCWK..", "..KWWWK..", ".KKWWWKK.",
+                    "KRKWWWKRK", "KKKKKKKKK", "...KOK...", "....O...."],
+             {'K': INK, 'W': SNOW, 'C': CYAN, 'R': PINK, 'O': AMBER})
+    return r
+
+
+def star():
+    t = Px()
+    t.sprite(0, 0, ["....K....", "...KYK...", "KKKKYKKKK", "KYYYwYYYK", ".KYYYYYK.", "..KYYYK..",
+                    ".KYYKYYK.", "KYK...KYK", "KK.....KK"], {'K': INK, 'Y': GOLD, 'w': SNOW})
+    return t
+
+
+def picon(kind):
+    """Original 16x16 item art for each project card."""
+    i = Px()
+    if kind == 'handheld':
+        i.sprite(0, 4, [
+            ".KKKKKKKKKKKKKK.",
+            "KPPPKKKKKKKKCCCK",
+            "KPdPKssssssKCCCK",
+            "KPPPKsuusssKCdCK",
+            "KPPPKssssssKdCdK",
+            "KPdPKggggggKCdCK",
+            "KPPPKKKKKKKKCCCK",
+            ".KKKKKKKKKKKKKK.",
+        ], {'K': INK, 'P': PINK, 'C': CYAN, 's': ICE2, 'u': SNOW, 'g': LEAF, 'd': INK})
+    elif kind == 'cog':
+        for y in range(16):
+            for x in range(16):
+                dx, dy = x + .5 - 8, y + .5 - 8
+                r = math.hypot(dx, dy)
+                ang = (math.degrees(math.atan2(dy, dx)) + 360) % 45
+                tooth = abs(ang - 22.5) < 10
+                if r <= 5.3 or (r <= 7.4 and tooth):
+                    if r >= 2.4:
+                        i.put(x, y, '#dea584' if dx + dy < 2 else '#b0784e')
+        i.put(5, 5, '#f6d2b0')
+        i.put(6, 4, '#f6d2b0')
+    elif kind == 'vault':
+        rrect(i, 1, 1, 14, 13, '#8e8fbf', 1)
+        i.hline(2, 1, 12, '#c9cbe8')
+        i.vline(1, 2, 11, '#c9cbe8')
+        i.hline(2, 13, 12, '#5d5f94')
+        i.disc(8, 7.5, 4.6, '#5d5f94')
+        i.disc(8, 7.5, 3.6, '#dfe0f4')
+        i.hline(6, 7, 5, '#5d5f94')
+        i.vline(8, 5, 5, '#5d5f94')
+        i.put(8, 7, GOLD)
+        i.rect(2, 4, 1, 2, INK)
+        i.rect(2, 10, 1, 2, INK)
+        i.rect(2, 14, 3, 1, '#5d5f94')
+        i.rect(11, 14, 3, 1, '#5d5f94')
+        i.disc(13, 12.5, 2.4, GOLD)
+        i.put(12, 11, '#fff2c4')
+    elif kind == 'bug':
+        i.sprite(0, 0, [
+            "...K......K.....",
+            "....K....K......",
+            ".....KKKK.......",
+            "....KddddK......",
+            ".K.KddeedeK.K...",
+            "..KRRRKRRRRK....",
+            "KKRRwRKRRRRRKK..",
+            "..RRRRKRddRR....",
+            "KKRddRKRddRRKK..",
+            "..RddRKRRRRR....",
+            "KKRRRRKRRRRRKK..",
+            "...RRRKRRRR.....",
+            "....RRKRRR......",
+            ".....KKK........",
+        ], {'K': INK, 'd': '#2a1f3d', 'e': SNOW, 'R': RED, 'w': '#ff9aa2'})
+        i.sprite(9, 9, ["..KK.", ".KLLK", "KLLK.", "LLK..", "LK..."], {'K': INK, 'L': LAV})
+    return _outline(i)
+
+
+PROJECTS = [
+    dict(slug='mw2nx', url='https://github.com/kyokoxdev/mw2nx', name='MW2NX', tag='SWITCH PORT',
+         lang='C / C++', accent=PINK, icon='handheld',
+         desc=['MODERN WARFARE 2 FOR', 'THE NINTENDO SWITCH,', 'RECOMPILED FROM XBOX', '360. RUNS NATIVELY.'],
+         alt='mw2nx: Modern Warfare 2 for the Nintendo Switch, statically recompiled from the Xbox 360 to run natively. C and C++.'),
+    dict(slug='iw4l-nx', url='https://github.com/kyokoxdev/iw4L-nx', name='IW4L-NX', tag='SWITCH PORT · WIP',
+         lang='RUST', accent='#dea584', icon='cog',
+         desc=['OPEN-SOURCE MW2 ENGINE', 'IN RUST + BEVY. LOADS', 'YOUR OWN GAME FILES,', 'PORTED TO SWITCH.'],
+         alt='iw4L-nx: an open-source Modern Warfare 2 runtime in Rust and Bevy, being ported to Nintendo Switch homebrew.'),
+    dict(slug='cs2vault', url='https://github.com/kyokoxdev/CS2Vault', name='CS2VAULT', tag='MARKET DASHBOARD',
+         lang='TYPESCRIPT', accent=GOLD, icon='vault',
+         desc=['COUNTER-STRIKE 2 SKIN', 'MARKET TRACKER: LIVE', 'PRICES, PORTFOLIO AND', 'AI MARKET ANALYSIS.'],
+         alt='CS2Vault: a Counter-Strike 2 skin market dashboard with live prices, portfolio tracking and AI market analysis. Next.js, TypeScript, Prisma.'),
+    dict(slug='llm-static-repair', url='https://github.com/kyokoxdev/llm-static-repair', name='LLM-STATIC-REPAIR',
+         tag='AUTO BUG FIXER', lang='PYTHON', accent=MINT, icon='bug',
+         desc=['STATIC ANALYSIS + LLM:', 'FINDS BUGS, WRITES THE', 'PATCH, TESTS IT, THEN', 'OPENS A PULL REQUEST.'],
+         alt='llm-static-repair: static analysis plus an LLM that finds bugs, writes patches, verifies them with tests and opens a pull request. Python.'),
+]
+CARD_W, CARD_H = 156, 112
+
+
+def project_card(pj):
+    parts, css = [], []
+    ui = Px()
+    frame(ui, 2, 7, CARD_W - 6, CARD_H - 11, accent=pj['accent'])
+    tab(ui, 10, 1, pj['lang'], pj['accent'])
+    rrect(ui, 12, 18, 24, 24, INK, 2)
+    ui.rect(13, 19, 22, 22, '#2a2166')
+    ui.hline(14, 19, 20, '#120e30')
+    ui.vline(13, 20, 20, '#120e30')
+    ui.hline(14, 40, 20, '#4a3c96')
+    ui.vline(34, 20, 20, '#4a3c96')
+    ui.merge(picon(pj['icon']), 16, 22)
+    ui.text(42, 21, pj['name'], SNOW, shadow=INK)
+    ui.text(42, 32, pj['tag'], pj['accent'])
+    for k in range(12, 144, 3):
+        ui.put(k, 47, PURP2)
+    for n, line in enumerate(pj['desc']):
+        ui.text(12, 52 + n * 10, line, SNOW if n % 2 == 0 else LAV)
+    parts.append(ui.svg())
+    go = Px()
+    go.text(12, 93, '▶ VIEW REPO', GOLD, shadow=CRIMSON)
+    parts.append(go.svg('class="go"'))
+    css.append('.go{animation:go 1.4s steps(1) infinite}@keyframes go{0%,100%{opacity:1}60%{opacity:.35}}')
+    save(f'projects/{pj["slug"]}.svg', doc(CARD_W, CARD_H, ''.join(parts), ''.join(css), pj['alt']))
+
+
+def projects():
+    os.makedirs(os.path.join(HERE, 'projects'), exist_ok=True)
+    banner('featured.svg', 'FEATURED PROJECTS', 'Featured projects', (MINT, '#d6ffe9', '#2fbf7a'),
+           ('#1f6b55', '#123d33'), left=rocket(), right=star())
+    for pj in PROJECTS:
+        project_card(pj)
 
 
 # ═══════════════════════════════════════════════════════════════ MAIL ══
@@ -2086,10 +2208,12 @@ def credits():
 if __name__ == '__main__':
     print('pixel forge ✦ smelting pixels…')
     hero()
-    dialog()
     status()
     inventory()
     divider()
     banner('highscores.svg', 'HIGH SCORES', 'High scores')
+    projects()
+    banner('contributions.svg', 'CONTRIBUTIONS', 'Contributions', (ICE2, ICE1, ICE3), (PURP, PURP2),
+           left=snake(), right=commits())
     mail()
     credits()

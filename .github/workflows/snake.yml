@@ -1,0 +1,46 @@
+# 🐍 commit snake
+# Redraws a pink snake eating this account's contribution graph, in the
+# README's snow palette, and publishes it to the `output` branch:
+#   output/snake-dark.svg  (GitHub dark theme)
+#   output/snake.svg       (GitHub light theme)
+name: commit snake
+
+on:
+  schedule:
+    - cron: "43 */12 * * *"   # twice a day
+  workflow_dispatch:           # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-snake
+  cancel-in-progress: true
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Draw the snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#ff6fae&color_dots=#1d1747,#3c55d0,#5d8bff,#93c2ff,#f4f8ff
+            dist/snake.svg?color_snake=#ff6fae&color_dots=#e9e6ff,#93c2ff,#5d8bff,#3c55d0,#2a2068
+
+      - name: Publish to the output branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "🐍 redraw the commit snake"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${REPO}.git" output
