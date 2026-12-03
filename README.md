@@ -8,6 +8,8 @@
 
 <img src="assets/hero.svg" width="100%" alt="Hey there, I'm YUKI — a pixel-art title screen. Snow falls on Hoan Kiem Lake in Hanoi at night: the red Huc bridge, the glowing Turtle Tower, a snowman, a snow bunny, and a penguin in a black and cream scarf coding on a park bench. PRESS START." />
 
+<img src="assets/divider.svg" width="100%" alt="" />
+
 <img src="assets/status.svg" width="100%" alt="STATUS — Yuki (@kyokoxdev), a penguin in a black and cream scarf, says: student by day, shipping side projects by night. Class: Software Engineer. Guild: SLTechSolutions. Rank: Lead Dev. School: Thuyloi University. Home: Hanoi, Vietnam. Clock: UTC+07:00. HP (caffeine) draining, MP (sleep) low, EXP climbing toward the next level." />
 
 <img src="assets/divider.svg" width="100%" alt="" />
