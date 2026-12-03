@@ -1963,20 +1963,62 @@ def divider():
 
 
 # ═════════════════════════════════════════════════════════ HIGHSCORES ══
-def banner(name, label, title, colors=(GOLD, '#fff2c4', AMBER)):
+def trophy():
+    t = Px()
+    t.sprite(0, 0, ['.KKKKKKK.', 'KYYYYYYwK', 'KYKYYYYYK', 'KYYYYYYYK', '.KYYYYYK.', '..KYYYK..', '...KYK...',
+                    '..KKYKK..', '.KYYYYYK.', '.KKKKKKK.'], {'K': INK, 'Y': GOLD, 'w': SNOW})
+    return t
+
+
+def snake():
+    """A little pixel snake, built from rounded squares like the commit snake itself."""
+    s_ = Px()
+    for i, (x, cy, sz) in enumerate(((0, 6, 3), (4, 5, 4), (9, 5, 5), (15, 4, 5))):
+        c = mix(ROSE, PINK, i / 3)
+        y = cy - sz // 2
+        rrect(s_, x, y, sz, sz, c, 1 if sz > 3 else 0)
+        s_.hline(x + 1, y + sz - 1, sz - 2, mix(c, INK, .3))
+        s_.put(x + 1, y + 1, mix(c, SNOW, .5))
+    rrect(s_, 21, 1, 7, 7, PINK, 1)
+    s_.hline(22, 7, 5, mix(PINK, INK, .3))
+    s_.hline(22, 2, 3, PINK2)
+    s_.rect(25, 3, 2, 2, SNOW)
+    s_.put(26, 4, INK)
+    s_.hline(28, 5, 2, RED)
+    s_.put(30, 4, RED)
+    s_.put(30, 6, RED)
+    return _outline(s_)
+
+
+def commits():
+    """A scrap of contribution graph, one cell already eaten."""
+    c = Px()
+    cells = [[ICE4, SNOW, ICE3], [ICE2, None, ICE3]]
+    for j, row in enumerate(cells):
+        for i, col in enumerate(row):
+            if col:
+                c.rect(i * 6, j * 6 + 1, 5, 5, INK)
+                c.rect(i * 6 + 1, j * 6 + 2, 3, 3, col)
+                c.put(i * 6 + 1, j * 6 + 2, mix(col, SNOW, .6))
+            else:
+                c.rect(i * 6 + 1, j * 6 + 2, 3, 3, '#2a2166')
+    return c
+
+
+def banner(name, label, title, colors=(GOLD, '#fff2c4', AMBER), ext=(CRIMSON, '#5a1838'), left=None, right=None):
     H = 30
     rng = random.Random(len(label))
     p = Px()
     sw = tw(label, 2)
     x = (W - sw) // 2
-    tips = fancy(p, text_mask(x, 10, label, 2), [SNOW, colors[1], colors[0], colors[0], colors[2]],
-                 [CRIMSON, '#5a1838'], rng, ledge=4, small=True)
-    trophy = ['.KKKKKKK.', 'KYYYYYYwK', 'KYKYYYYYK', 'KYYYYYYYK', '.KYYYYYK.', '..KYYYK..', '...KYK...', '..KKYKK..', '.KYYYYYK.', '.KKKKKKK.']
-    pal = {'K': INK, 'Y': GOLD, 'w': SNOW}
-    p.sprite(x - 22, 10, trophy, pal)
-    p.sprite(x + sw + 13, 10, trophy, pal)
+    fancy(p, text_mask(x, 10, label, 2), [SNOW, colors[1], colors[0], colors[0], colors[2]],
+          list(ext), rng, ledge=4, small=True)
+    left, right = left or trophy(), right or trophy()
+    lw = max(a for a, _ in left.p) + 1
+    p.merge(left, x - 13 - lw, 10)
+    p.merge(right, x + sw + 13, 10)
     sp = Px()
-    sparkle(sp, x - 28, 8, True)
+    sparkle(sp, x - 19 - lw, 8, True)
     sparkle(sp, x + sw + 30, 22, True)
     sparkle(sp, x + sw // 2, 4)
     css = ('.spk{animation:spk 1.8s steps(1) infinite}@keyframes spk{0%,100%{opacity:1}50%{opacity:0}}')
@@ -2091,5 +2133,7 @@ if __name__ == '__main__':
     inventory()
     divider()
     banner('highscores.svg', 'HIGH SCORES', 'High scores')
+    banner('bonus.svg', 'BONUS STAGE', 'Bonus stage: the commit snake', (ICE2, ICE1, ICE3), (PURP, PURP2),
+           left=snake(), right=commits())
     mail()
     credits()
